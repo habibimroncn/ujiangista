@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal PSAS Kelas V MCT - Ceria & Interaktif</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (bulat ceria untuk judul) & Nunito (ramah dibaca anak) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti untuk efek bintang/konfeti saat klik Tips Semangat -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FEFCE8; /* Kuning krem lembut seperti kertas buku gambar */
+            background-image: radial-gradient(#FDE047 1.5px, transparent 1.5px), radial-gradient(#BAE6FD 1.5px, #FEFCE8 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-fredoka {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Animasi mengambang untuk dekorasi alat tulis & bintang */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(6deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(10px) rotate(-6deg); }
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.85); }
+        }
+
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+        .animate-float-reverse {
+            animation: floatReverse 5s ease-in-out infinite;
+        }
+        .animate-twinkle {
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        /* Efek membal (bouncy) saat hover/tap */
+        .bouncy-card {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .bouncy-card:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+        .bouncy-btn {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+        }
+        .bouncy-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Custom Scrollbar untuk tabel responsif jika di-toggle */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #93C5FD;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 relative pb-12">
+
+    <!-- Dekorasi Mengambang Latar Belakang (SVG Alat Tulis & Bintang) -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <!-- Bintang Kiri Atas -->
+        <svg class="w-12 h-12 sm:w-16 sm:h-16 text-amber-400 absolute top-6 left-4 sm:left-10 animate-twinkle drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"/>
+        </svg>
+        <!-- Pensil Ceria Kanan Atas -->
+        <svg class="w-14 h-14 sm:w-20 sm:h-20 absolute top-8 right-4 sm:right-12 animate-float drop-shadow-md" viewBox="0 0 64 64" fill="none">
+            <rect x="24" y="10" width="16" height="36" rx="3" transform="rotate(25 32 32)" fill="#FBBF24" stroke="#1E293B" stroke-width="3"/>
+            <path d="M18 44L14 55L26 50Z" fill="#FDE68A" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M15.5 51L14 55L18.5 53.2Z" fill="#1E293B"/>
+            <rect x="33" y="6" width="16" height="8" rx="2" transform="rotate(25 32 32)" fill="#F472B6" stroke="#1E293B" stroke-width="3"/>
+        </svg>
+        <!-- Kaca Pembesar Kiri Bawah -->
+        <svg class="hidden md:block w-20 h-20 absolute bottom-12 left-8 animate-float-reverse opacity-90" viewBox="0 0 64 64" fill="none">
+            <circle cx="28" cy="28" r="16" fill="#BAE6FD" stroke="#0284C7" stroke-width="4"/>
+            <path d="M22 22C24 19 28 18 32 19" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <line x1="40" y1="40" x2="54" y2="54" stroke="#F97316" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <!-- Buku / Kalkulator Kanan Bawah -->
+        <svg class="hidden md:block w-20 h-20 absolute bottom-12 right-8 animate-float opacity-90" viewBox="0 0 64 64" fill="none">
+            <rect x="14" y="10" width="36" height="44" rx="6" fill="#A7F3D0" stroke="#059669" stroke-width="3.5"/>
+            <rect x="20" y="16" width="24" height="10" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="2.5"/>
+            <circle cx="23" cy="34" r="2.5" fill="#059669"/>
+            <circle cx="32" cy="34" r="2.5" fill="#059669"/>
+            <circle cx="41" cy="34" r="2.5" fill="#F43F5E"/>
+            <circle cx="23" cy="43" r="2.5" fill="#059669"/>
+            <circle cx="32" cy="43" r="2.5" fill="#059669"/>
+            <circle cx="41" cy="43" r="2.5" fill="#F59E0B"/>
+        </svg>
+    </div>
+
+    <!-- Kontainer Utama -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+
+        <!-- Header Utama -->
+        <header class="text-center mb-6 sm:mb-8">
+            <div class="inline-flex items-center gap-2 bg-amber-300 border-2 border-amber-500 text-amber-950 font-fredoka font-bold px-5 py-1.5 rounded-full shadow-sm mb-3 text-sm sm:text-base tracking-wide">
+                <span>ðŸŽ’</span>
+                <span>KELAS V MCT</span>
+                <span>âœ¨</span>
+            </div>
+            <h1 id="main-title" class="text-3xl sm:text-5xl font-bold text-sky-900 drop-shadow-sm tracking-tight leading-tight">
+                Jadwal PSAS Keagamaan
+            </h1>
+            <p class="text-slate-600 font-semibold mt-2 text-sm sm:text-base max-w-xl mx-auto">
+                Semangat belajar dan persiapkan alat tulismu dengan rapi ya, Anak-Anak Hebat! ðŸŒŸ
+            </p>
+        </header>
+
+        <!-- Navigasi Tab Utama (Besar & Ceria) -->
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 mb-6">
+            <button id="tab-keagamaan" onclick="switchTab('keagamaan')"
+                class="bouncy-btn w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-fredoka font-bold text-base sm:text-lg border-b-4 shadow-md transition-all cursor-pointer bg-sky-500 text-white border-sky-700 ring-4 ring-sky-200">
+                <span class="text-2xl">ðŸ•Œ</span>
+                <span>Jadwal PSAS Keagamaan</span>
+            </button>
+
+            <button id="tab-semester1" onclick="switchTab('semester1')"
+                class="bouncy-btn w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-fredoka font-bold text-base sm:text-lg border-b-4 shadow-md transition-all cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-amber-50">
+                <span class="text-2xl">ðŸ“š</span>
+                <span>Jadwal PSAS Semester 1</span>
+            </button>
+        </div>
+
+        <!-- Kotak Tips Semangat Ujian Interaktif -->
+        <div class="max-w-2xl mx-auto mb-6">
+            <div onclick="triggerMotivation()" role="button" tabindex="0"
+                class="bouncy-card cursor-pointer bg-gradient-to-r from-amber-100 via-yellow-100 to-orange-100 border-2 border-amber-300 rounded-2xl p-3.5 sm:p-4 shadow-sm flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-400 text-white flex items-center justify-center text-2xl shrink-0 shadow-inner">
+                        ðŸŒŸ
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 block">
+                            Tips Semangat Ujian (Klik untuk Kejutan!)
+                        </span>
+                        <p id="motivation-text" class="text-sm sm:text-base font-bold text-slate-800 leading-snug">
+                            "Baca doa sebelum mengerjakan soal dan teliti kembali jawabanmu ya!"
+                        </p>
+                    </div>
+                </div>
+                <span class="bg-white/80 hover:bg-white text-amber-600 font-fredoka font-bold text-xs px-3 py-1.5 rounded-xl border border-amber-300 shrink-0 shadow-xs">
+                    Semangat! ðŸŽ‰
+                </span>
+            </div>
+        </div>
+
+        <!-- Legenda Kode Warna Visual -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6 text-xs sm:text-sm font-bold">
+            <span class="inline-flex items-center gap-1.5 bg-purple-100 text-purple-900 border border-purple-300 px-3 py-1 rounded-full">
+                <span>ðŸ¤²</span> Ibadah (Dhuha / Mengaji)
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-900 border border-sky-300 px-3 py-1 rounded-full">
+                <span>ðŸ“–</span> Mata Pelajaran / Ujian
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-rose-200 text-rose-900 border border-rose-300 px-3 py-1 rounded-full">
+                <span>ðŸ¥ª</span> Istirahat
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-lime-200 text-lime-900 border border-lime-400 px-3 py-1 rounded-full">
+                <span>ðŸ </span> Pulang Awal (09.30)
+            </span>
+        </div>
+
+        <!-- Kontrol Tampilan Mobile (Hanya muncul di layar kecil / HP) -->
+        <div class="md:hidden mb-5 bg-white/90 backdrop-blur-xs p-3 rounded-2xl border-2 border-sky-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold text-sky-800 uppercase tracking-wide">Mode Tampilan HP:</span>
+                <button id="toggle-view-btn" onclick="toggleMobileView()"
+                    class="text-xs font-bold bg-sky-100 hover:bg-sky-200 text-sky-800 px-3 py-1.5 rounded-xl border border-sky-300 transition">
+                    ðŸ“Š Lihat Tabel Penuh
+                </button>
+            </div>
+            <!-- Tombol Pilih Hari (Untuk mode kartu per hari) -->
+            <div id="mobile-day-selector" class="flex flex-wrap gap-1.5 justify-center">
+                <!-- Diisi dinamis lewat JS -->
+            </div>
+        </div>
+
+        <!-- Area Konten Jadwal -->
+        <main id="schedule-container" class="transition-all duration-300">
+            <!-- Tampilan Kartu Per Hari (Default di Mobile) -->
+            <div id="mobile-cards-view" class="md:hidden space-y-3">
+                <!-- Diisi dinamis lewat JS -->
+            </div>
+
+            <!-- Tampilan Papan Jadwal Tabel Lengkap (Default di Desktop, atau saat toggle di Mobile) -->
+            <div id="desktop-table-view" class="hidden md:block bg-white/95 backdrop-blur-xs rounded-3xl border-4 border-sky-300 shadow-xl p-4 sm:p-6 overflow-hidden">
+                <div class="overflow-x-auto custom-scrollbar pb-2">
+                    <table id="schedule-table" class="w-full border-separate border-spacing-2 min-w-[680px]">
+                        <!-- Diisi dinamis lewat JS -->
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Catatan Kaki / Banner Pulang -->
+        <footer class="mt-6 sm:mt-8">
+            <div id="footer-banner" class="max-w-3xl mx-auto bg-gradient-to-r from-cyan-200 via-sky-200 to-blue-200 border-3 border-sky-400 rounded-3xl p-4 sm:p-5 text-center shadow-md relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+                    <span class="text-2xl sm:text-3xl">ðŸšŒ</span>
+                    <div>
+                        <p id="footer-main-text" class="font-fredoka font-bold text-lg sm:text-2xl text-sky-950 tracking-wide">
+                            ANANDA PULANG PUKUL 11.00
+                        </p>
+                        <p id="footer-sub-text" class="hidden text-xs sm:text-sm font-extrabold text-emerald-800 bg-lime-200/90 inline-block px-3 py-0.5 rounded-full mt-1 border border-lime-400">
+                            âœ¨ Khusus hari Jumat & Rabu pulang lebih awal pukul 09.30
+                        </p>
+                    </div>
+                    <span class="text-2xl sm:text-3xl hidden sm:inline">ðŸ¡</span>
+                </div>
+            </div>
+            <p class="text-center text-xs font-bold text-slate-500 mt-4">
+                Dibuat penuh semangat untuk Siswa-Siswi Hebat Kelas V MCT ðŸ’›
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // DATA JADWAL LENGKAP BERDASARKAN GAMBAR
+        // ==========================================
+        const schedules = {
+            keagamaan: {
+                title: "Jadwal PSAS Keagamaan",
+                themeColor: "sky",
+                days: ["Senin", "Selasa", "Rabu"],
+                footerMain: "ANANDA PULANG PUKUL 11.00",
+                footerSub: "",
+                rows: [
+                    {
+                        time: "06.30 - 07.00",
+                        subjects: {
+                            Senin: { name: "DHUHA", type: "ibadah", icon: "ðŸ•Œ" },
+                            Selasa: { name: "DHUHA", type: "ibadah", icon: "ðŸ•Œ" },
+                            Rabu: { name: "DHUHA", type: "ibadah", icon: "ðŸ•Œ" }
+                        }
+                    },
+                    {
+                        time: "07.00 - 07.30",
+                        subjects: {
+                            Senin: { name: "FIQIH", type: "mapel", icon: "ðŸ“¿" },
+                            Selasa: { name: "MENGAJI", type: "ibadah", icon: "ðŸ“–" },
+                            Rabu: { name: "MENGAJI", type: "ibadah", icon: "ðŸ“–" }
+                        }
+                    },
+                    {
+                        time: "07.30 - 08.00",
+                        subjects: {
+                            Senin: { name: "FIQIH", type: "mapel", icon: "ðŸ“¿" },
+                            Selasa: { name: "MENGAJI", type: "ibadah", icon: "ðŸ“–" },
+                            Rabu: { name: "MENGAJI", type: "ibadah", icon: "ðŸ“–" }
+                        }
+                    },
+                    {
+                        time: "08.00 - 08.30",
+                        subjects: {
+                            Senin: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸ¥ª" },
+                            Selasa: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸŽ" },
+                            Rabu: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸ§ƒ" }
+                        }
+                    },
+                    {
+                        time: "08.30 - 09.00",
+                        subjects: {
+                            Senin: { name: "PENGAYAAN", type: "mapel", icon: "ðŸ’¡" },
+                            Selasa: { name: "AKIDAH", type: "mapel", icon: "âœ¨" },
+                            Rabu: { name: "ASWAJA", type: "mapel", icon: "ðŸŒ™" }
+                        }
+                    },
+                    {
+                        time: "09.00 - 09.30",
+                        subjects: {
+                            Senin: { name: "PENGAYAAN", type: "mapel", icon: "ðŸ’¡" },
+                            Selasa: { name: "AKIDAH", type: "mapel", icon: "âœ¨" },
+                            Rabu: { name: "ASWAJA", type: "mapel", icon: "ðŸŒ™" }
+                        }
+                    },
+                    {
+                        time: "09.30 - 10.00",
+                        subjects: {
+                            Senin: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸª" },
+                            Selasa: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸŽˆ" },
+                            Rabu: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸ¥ª" }
+                        }
+                    },
+                    {
+                        time: "10.00 - 10.30",
+                        subjects: {
+                            Senin: { name: "QURDIS", type: "mapel", icon: "ðŸ“œ" },
+                            Selasa: { name: "B. ARAB", type: "mapel", icon: "ðŸ–‹ï¸" },
+                            Rabu: { name: "SKI", type: "mapel", icon: "ðŸ›ï¸" }
+                        }
+                    },
+                    {
+                        time: "10.30 - 11.00",
+                        subjects: {
+                            Senin: { name: "QURDIS", type: "mapel", icon: "ðŸ“œ" },
+                            Selasa: { name: "B. ARAB", type: "mapel", icon: "ðŸ–‹ï¸" },
+                            Rabu: { name: "SKI", type: "mapel", icon: "ðŸ›ï¸" }
+                        }
+                    }
+                ]
+            },
+            semester1: {
+                title: "Jadwal PSAS Semester 1",
+                themeColor: "blue",
+                days: ["Kamis", "Jumat", "Senin", "Selasa", "Rabu"],
+                footerMain: "ANANDA PULANG PUKUL 11.00",
+                footerSub: "âœ¨ Kecuali hari Jumat & Rabu pulang pukul 09.30",
+                rows: [
+                    {
+                        time: "06.30 - 07.00",
+                        subjects: {
+                            Kamis: { name: "DHUHA", type: "ibadah", icon: "ðŸ•Œ" },
+                            Jumat: { name: "B. INDONESIA", type: "mapel", icon: "ðŸ“š" },
+                            Senin: { name: "MATEMATIKA", type: "mapel", icon: "ðŸ§®" },
+                            Selasa: { name: "DHUHA", type: "ibadah", icon: "ðŸ•Œ" },
+                            Rabu: { name: "DHUHA", type: "ibadah", icon: "ðŸ•Œ" }
+                        }
+                    },
+                    {
+                        time: "07.00 - 07.30",
+                        subjects: {
+                            Kamis: { name: "MENGAJI", type: "ibadah", icon: "ðŸ“–" },
+                            Jumat: { name: "B. INDONESIA", type: "mapel", icon: "ðŸ“š" },
+                            Senin: { name: "MATEMATIKA", type: "mapel", icon: "ðŸ§®" },
+                            Selasa: { name: "IPAS", type: "mapel", icon: "ðŸ”¬" },
+                            Rabu: { name: "B. INGGRIS", type: "mapel", icon: "ðŸ”¤" }
+                        }
+                    },
+                    {
+                        time: "07.30 - 08.00",
+                        subjects: {
+                            Kamis: { name: "MENGAJI", type: "ibadah", icon: "ðŸ“–" },
+                            Jumat: { name: "B. INDONESIA", type: "mapel", icon: "ðŸ“š" },
+                            Senin: { name: "MATEMATIKA", type: "mapel", icon: "ðŸ§®" },
+                            Selasa: { name: "IPAS", type: "mapel", icon: "ðŸ”¬" },
+                            Rabu: { name: "B. INGGRIS", type: "mapel", icon: "ðŸ”¤" }
+                        }
+                    },
+                    {
+                        time: "08.00 - 08.30",
+                        subjects: {
+                            Kamis: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸ¥ª" },
+                            Jumat: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸŽ" },
+                            Senin: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸ§ƒ" },
+                            Selasa: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸª" },
+                            Rabu: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸŽˆ" }
+                        }
+                    },
+                    {
+                        time: "08.30 - 09.00",
+                        subjects: {
+                            Kamis: { name: "P. AGAMA I.", type: "mapel", icon: "ðŸŒ™" },
+                            Jumat: { name: "PJOK", type: "mapel", icon: "âš½" },
+                            Senin: { name: "B. JAWA (MATERI)", type: "mapel", icon: "ðŸŽ­", rowSpan: 2, mobileNote: "08.30 - 09.30" },
+                            Selasa: { name: "SENI RUPA", type: "mapel", icon: "ðŸŽ¨" },
+                            Rabu: { name: "SENI MUSIK", type: "mapel", icon: "ðŸŽµ" }
+                        }
+                    },
+                    {
+                        time: "09.00 - 09.30",
+                        subjects: {
+                            Kamis: { name: "P. AGAMA I.", type: "mapel", icon: "ðŸŒ™" },
+                            Jumat: { name: "PJOK", type: "mapel", icon: "âš½" },
+                            Senin: { name: "B. JAWA (MATERI)", type: "merged", skipTable: true, icon: "ðŸŽ­" },
+                            Selasa: { name: "SENI RUPA", type: "mapel", icon: "ðŸŽ¨" },
+                            Rabu: { name: "SENI MUSIK", type: "mapel", icon: "ðŸŽµ" }
+                        }
+                    },
+                    {
+                        time: "09.30 - 10.00",
+                        subjects: {
+                            Kamis: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸª" },
+                            Jumat: { name: "PULANG 09.30", type: "pulang", icon: "ðŸ " },
+                            Senin: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸ¥ª" },
+                            Selasa: { name: "ISTIRAHAT", type: "istirahat", icon: "ðŸŽ" },
+                            Rabu: { name: "PULANG 09.30", type: "pulang", icon: "ðŸ " }
+                        }
+                    },
+                    {
+                        time: "10.00 - 10.30",
+                        subjects: {
+                            Kamis: { name: "P. PANCASILA", type: "mapel", icon: "ðŸ¦…" },
+                            Jumat: { name: "Sudah Pulang", type: "kosong", icon: "ðŸ˜Š" },
+                            Senin: { name: "B. JAWA", type: "mapel", icon: "âœï¸" },
+                            Selasa: { name: "PH B. INDO", type: "mapel", icon: "ðŸ“" },
+                            Rabu: { name: "Sudah Pulang", type: "kosong", icon: "ðŸ˜Š" }
+                        }
+                    },
+                    {
+                        time: "10.30 - 11.00",
+                        subjects: {
+                            Kamis: { name: "P. PANCASILA", type: "mapel", icon: "ðŸ¦…" },
+                            Jumat: { name: "Sudah Pulang", type: "kosong", icon: "ðŸ˜Š" },
+                            Senin: { name: "B. JAWA", type: "mapel", icon: "âœï¸" },
+                            Selasa: { name: "PH B. INDO", type: "mapel", icon: "ðŸ“" },
+                            Rabu: { name: "Sudah Pulang", type: "kosong", icon: "ðŸ˜Š" }
+                        }
+                    }
+                ]
+            }
+        };
+
+        // Daftar Tips Semangat Ujian untuk Anak-Anak
+        const motivationTips = [
+            "Baca doa sebelum mengerjakan soal dan teliti kembali jawabanmu ya!",
+            "Jangan lupa sarapan sehat di pagi hari supaya otak makin encer! ðŸ¥›ðŸž",
+            "Siapkan pensil, penghapus, dan penggaris dari malam hari sebelum tidur! âœï¸",
+            "Kerjakan soal yang paling mudah dulu dengan tenang dan percaya diri! ðŸ’ª",
+            "Tidur lebih awal agar bangun pagi dengan badan segar dan semangat! ðŸ˜´âœ¨",
+            "Istirahatlah dengan gembira bersama teman saat bel istirahat berbunyi! ðŸ¥ªðŸŽˆ"
+        ];
+
+        // State Aplikasi
+        let currentTab = 'keagamaan';
+        let selectedMobileDay = 'Senin';
+        let isMobileTableView = false;
+        let currentTipIndex = 0;
+
+        // Helper: Mendapatkan kelas warna berdasarkan tipe kegiatan
+        function getCellStyle(type) {
+            switch (type) {
+                case 'ibadah':
+                    return 'bg-purple-100 hover:bg-purple-200 text-purple-950 border-2 border-purple-300 shadow-xs';
+                case 'istirahat':
+                    return 'bg-rose-200 hover:bg-rose-300 text-rose-950 border-2 border-rose-300 shadow-xs';
+                case 'pulang':
+                    return 'bg-lime-300 hover:bg-lime-400 text-lime-950 border-2 border-lime-500 shadow-sm font-extrabold';
+                case 'kosong':
+                    return 'bg-slate-100/70 text-slate-400 border-2 border-dashed border-slate-200';
+                case 'mapel':
+                default:
+                    return 'bg-amber-50 hover:bg-sky-100 text-slate-800 border-2 border-amber-200 hover:border-sky-300 shadow-xs';
+            }
+        }
+
+        // Ganti Tab antara Keagamaan dan Semester 1
+        function switchTab(tabKey) {
+            currentTab = tabKey;
+            const data = schedules[tabKey];
+
+            // Pastikan hari terpilih di mobile valid untuk tab yang aktif
+            if (!data.days.includes(selectedMobileDay)) {
+                selectedMobileDay = data.days[0];
+            }
+
+            // Update styling tombol tab
+            const btnKeagamaan = document.getElementById('tab-keagamaan');
+            const btnSemester1 = document.getElementById('tab-semester1');
+
+            if (tabKey === 'keagamaan') {
+                btnKeagamaan.className = "bouncy-btn w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-fredoka font-bold text-base sm:text-lg border-b-4 shadow-md transition-all cursor-pointer bg-sky-500 text-white border-sky-700 ring-4 ring-sky-200";
+                btnSemester1.className = "bouncy-btn w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-fredoka font-bold text-base sm:text-lg border-b-4 shadow-md transition-all cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-amber-50";
+            } else {
+                btnSemester1.className = "bouncy-btn w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-fredoka font-bold text-base sm:text-lg border-b-4 shadow-md transition-all cursor-pointer bg-indigo-600 text-white border-indigo-800 ring-4 ring-indigo-200";
+                btnKeagamaan.className = "bouncy-btn w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-fredoka font-bold text-base sm:text-lg border-b-4 shadow-md transition-all cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-sky-50";
+            }
+
+            // Update Judul & Footer
+            document.getElementById('main-title').textContent = data.title;
+            document.getElementById('footer-main-text').textContent = data.footerMain;
+
+            const footerSub = document.getElementById('footer-sub-text');
+            if (data.footerSub) {
+                footerSub.textContent = data.footerSub;
+                footerSub.classList.remove('hidden');
+            } else {
+                footerSub.classList.add('hidden');
+            }
+
+            // Render ulang tampilan
+            renderDesktopTable();
+            renderMobileDayButtons();
+            renderMobileCards();
+        }
+
+        // Render Tabel Lengkap (Desktop & Mobile Full Table Toggle)
+        function renderDesktopTable() {
+            const data = schedules[currentTab];
+            const table = document.getElementById('schedule-table');
+
+            // Header Kolom
+            let theadHTML = `
+                <thead>
+                    <tr>
+                        <th class="bg-cyan-200 text-cyan-950 font-fredoka font-bold text-base sm:text-lg py-3 px-4 rounded-2xl border-2 border-cyan-400 shadow-xs w-36">
+                            â° Jam
+                        </th>
+            `;
+
+            const dayBadgeColors = [
+                'bg-sky-200 text-sky-950 border-sky-400',
+                'bg-amber-200 text-amber-950 border-amber-400',
+                'bg-emerald-200 text-emerald-950 border-emerald-400',
+                'bg-purple-200 text-purple-950 border-purple-400',
+                'bg-pink-200 text-pink-950 border-pink-400'
+            ];
+
+            data.days.forEach((day, idx) => {
+                const colorClass = dayBadgeColors[idx % dayBadgeColors.length];
+                theadHTML += `
+                    <th class="${colorClass} font-fredoka font-bold text-base sm:text-lg py-3 px-4 rounded-2xl border-2 shadow-xs">
+                        ${day}
+                    </th>
+                `;
+            });
+            theadHTML += `</tr></thead>`;
+
+            // Isi Baris Jadwal
+            let tbodyHTML = `<tbody>`;
+            data.rows.forEach((row) => {
+                tbodyHTML += `<tr>`;
+                // Kolom Jam
+                tbodyHTML += `
+                    <td class="bg-orange-50 text-slate-700 font-extrabold text-xs sm:text-sm py-3 px-3 rounded-2xl border-2 border-orange-200 text-center whitespace-nowrap">
+                        ${row.time}
+                    </td>
+                `;
+
+                // Kolom Mata Pelajaran per Hari
+                data.days.forEach((day) => {
+                    const item = row.subjects[day];
+                    if (item.skipTable) {
+                        return; // Dilewati karena digabung oleh rowspan di atasnya
+                    }
+
+                    const styleClass = getCellStyle(item.type);
+                    const rowSpanAttr = item.rowSpan ? `rowspan="${item.rowSpan}"` : '';
+                    const extraPadding = item.rowSpan ? 'py-6 rounded-3xl' : 'py-2.5 rounded-2xl';
+
+                    tbodyHTML += `
+                        <td ${rowSpanAttr} class="bouncy-card ${styleClass} ${extraPadding} px-3 text-center transition-all select-none">
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5">
+                                <span class="text-base sm:text-lg">${item.icon}</span>
+                                <span class="font-extrabold text-xs sm:text-sm tracking-wide">${item.name}</span>
+                            </div>
+                        </td>
+                    `;
+                });
+
+                tbodyHTML += `</tr>`;
+            });
+            tbodyHTML += `</tbody>`;
+
+            table.innerHTML = theadHTML + tbodyHTML;
+        }
+
+        // Render Tombol Pilihan Hari di HP
+        function renderMobileDayButtons() {
+            const data = schedules[currentTab];
+            const container = document.getElementById('mobile-day-selector');
+            container.innerHTML = '';
+
+            data.days.forEach((day) => {
+                const isSelected = day === selectedMobileDay;
+                const btn = document.createElement('button');
+                btn.textContent = day;
+                btn.className = isSelected
+                    ? 'bouncy-btn px-3.5 py-2 rounded-xl font-fredoka font-bold text-sm bg-amber-400 text-amber-950 border-b-2 border-amber-600 shadow-xs'
+                    : 'bouncy-btn px-3.5 py-2 rounded-xl font-fredoka font-bold text-sm bg-slate-100 text-slate-600 hover:bg-slate-200';
+                btn.onclick = () => {
+                    selectedMobileDay = day;
+                    // Jika sedang mode tabel penuh di mobile, kembalikan ke mode kartu saat hari diklik
+                    if (isMobileTableView) {
+                        toggleMobileView();
+                    }
+                    renderMobileDayButtons();
+                    renderMobileCards();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // Render Kartu Jadwal Per Hari untuk HP (Sangat Ramah Anak)
+        function renderMobileCards() {
+            const data = schedules[currentTab];
+            const container = document.getElementById('mobile-cards-view');
+
+            let html = `
+                <div class="bg-sky-500 text-white font-fredoka font-bold text-center py-2.5 px-4 rounded-2xl shadow-sm text-lg flex items-center justify-center gap-2">
+                    <span>ðŸ“…</span>
+                    <span>Jadwal Hari ${selectedMobileDay}</span>
+                </div>
+            `;
+
+            data.rows.forEach((row) => {
+                const item = row.subjects[selectedMobileDay];
+                // Lewati baris kedua dari B. JAWA (MATERI) agar tidak duplikat di tampilan kartu HP
+                if (item.skipTable) return;
+
+                const styleClass = getCellStyle(item.type);
+                const displayTime = item.mobileNote ? item.mobileNote : row.time;
+
+                html += `
+                    <div class="bouncy-card ${styleClass} rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-white/80 flex items-center justify-center text-2xl shadow-xs shrink-0">
+                                ${item.icon}
+                            </div>
+                            <div>
+                                <div class="font-extrabold text-base leading-tight">
+                                    ${item.name}
+                                </div>
+                                <div class="text-xs font-bold opacity-80 mt-0.5 flex items-center gap-1">
+                                    <span>â°</span>
+                                    <span>${displayTime}</span>
+                                </div>
+                            </div>
+                        </div>
+                        ${item.type === 'pulang' ? '<span class="bg-white text-lime-800 text-xs font-extrabold px-2.5 py-1 rounded-full shadow-xs">Yey! ðŸŽ‰</span>' : ''}
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Toggle antara Tampilan Kartu HP dan Tabel Penuh di HP
+        function toggleMobileView() {
+            isMobileTableView = !isMobileTableView;
+            const mobileCards = document.getElementById('mobile-cards-view');
+            const desktopTable = document.getElementById('desktop-table-view');
+            const toggleBtn = document.getElementById('toggle-view-btn');
+
+            if (isMobileTableView) {
+                mobileCards.classList.add('hidden');
+                desktopTable.classList.remove('hidden');
+                toggleBtn.textContent = 'ðŸ“± Lihat Kartu Harian';
+            } else {
+                mobileCards.classList.remove('hidden');
+                desktopTable.classList.add('hidden');
+                toggleBtn.textContent = 'ðŸ“Š Lihat Tabel Penuh';
+            }
+        }
+
+        // Fungsi Interaktif Kotak Tips Semangat + Efek Konfeti Bintang
+        function triggerMotivation() {
+            currentTipIndex = (currentTipIndex + 1) % motivationTips.length;
+            const textEl = document.getElementById('motivation-text');
+
+            // Animasi kecil pada teks
+            textEl.style.opacity = 0;
+            setTimeout(() => {
+                textEl.textContent = `"${motivationTips[currentTipIndex]}"`;
+                textEl.style.opacity = 1;
+            }, 150);
+
+            // Jalankan konfeti warna-warni ceria jika library tersedia
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 45,
+                    spread: 65,
+                    origin: { y: 0.35 },
+                    colors: ['#FBBF24', '#38BDF8', '#F472B6', '#A3E635', '#A78BFA']
+                });
+            }
+        }
+
+        // Inisialisasi saat halaman selesai dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            switchTab('keagamaan');
+        });
+    </script>
+</body>
+</html>
